@@ -22,7 +22,7 @@ const money = (n) => Number(n || 0).toLocaleString('uk-UA') + ' грн';
 function orderItems(b) {
   const list = Array.isArray(b.items) && b.items.length ? b.items.slice(0, 20) : [b];
   return list.map((x) => ({
-    product: x.product, colour: x.colour, code: x.code,
+    product: x.product, colour: x.colour, code: x.code, size: x.size,
     price: Number(x.price) || 0,
     qty: Math.max(1, Math.min(10, parseInt(x.qty, 10) || 1)),
   }));
@@ -37,6 +37,7 @@ function orderMessage(b, phone) {
     ...items.flatMap((x, i) => [
       `📦 ${items.length > 1 ? `${i + 1}. ` : ''}${esc(x.product)}${x.colour ? ', ' + esc(x.colour) : ''}`,
       x.code ? `🏷 Код постачальника: <code>${esc(x.code)}</code>` : null,
+      x.size !== undefined ? `📏 Розмір: ${x.size ? esc(x.size) : 'не знає — підібрати'}` : null,
       `🔢 Кількість: ${x.qty} × ${money(x.price)}`,
     ]),
     `💰 Сума: <b>${money(total)}</b>`,
@@ -232,7 +233,7 @@ export default async function handler(req, res) {
     await Promise.all([
       sendToMeta(req, b, phone),
       sendToSheet([new Date().toLocaleString('uk-UA', { timeZone: 'Europe/Kyiv' }), 'Mavero', 'Замовлення',
-        items.map((x) => x.product).join(' + '), items.map((x) => x.colour || '').join(' + '), '',
+        items.map((x) => x.product).join(' + '), items.map((x) => x.colour || '').join(' + '), items.map((x) => x.size || '').join(' + '),
         items.map((x) => x.code || '').join(' + '), items.reduce((a, x) => a + x.qty, 0),
         items.reduce((a, x) => a + x.price * x.qty, 0), String(b.name || '').trim(), uaPhone(phone),
         String(b.comment || '').trim().slice(0, 500)]),

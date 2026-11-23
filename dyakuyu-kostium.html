@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <title>Дякуємо за замовлення — MAVERO</title>
+  <meta name="robots" content="noindex">
+
+  <!-- Meta Pixel: Purchase один раз на eventId (той самий id надсилає сервер через CAPI) -->
+  <script>
+    (function () {
+      var PIXEL_ID = '1749957856307492';
+      var PRICE = 1399; var CMAP = {"choc": ["шоколад", "260993", "/assets/kostium/260993_0-t.webp"], "mokko": ["мокко", "260992", "/assets/kostium/260992_0-t.webp"], "graphite": ["графіт", "260990", "/assets/kostium/260990_0-t.webp"], "black": ["чорний", "260991", "/assets/kostium/260991_0-t.webp"]};
+      if (!PIXEL_ID) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', PIXEL_ID);
+      fbq('track', 'PageView');
+      var eventId = new URLSearchParams(location.search).get('e');
+      if (!eventId) return;
+      var key = 'purchase-' + eventId, sent = false;
+      try { sent = sessionStorage.getItem(key) === '1'; } catch (x) {}
+      if (sent) return;
+      fbq('track', 'Purchase', {
+        value: PRICE, currency: 'UAH', content_type: 'product', num_items: 1, content_ids: [(CMAP[new URLSearchParams(location.search).get('c')] || CMAP['choc'])[1]]
+      }, { eventID: eventId });
+      try { sessionStorage.setItem(key, '1'); } catch (x) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink: #15120F; --cream: #F6F0E7; --paper: #FFFCF7; --caramel: #B07A4A; --gold: #E7BE8E; --muted: #7A6E63; --line: #E4D8C7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #E9E0D3; color: var(--ink); font-family: Manrope, system-ui, sans-serif; line-height: 1.55; }
+    .page { max-width: 480px; margin: 0 auto; min-height: 100vh; background: var(--cream); }
+    .top { background: var(--ink); color: #fff; padding: 22px 20px 34px; text-align: center; }
+    .logo { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 24px; letter-spacing: 8px; color: #fff; text-decoration: none; }
+    .check { width: 64px; height: 64px; border-radius: 50%; background: var(--gold); color: var(--ink); display: flex; align-items: center; justify-content: center; margin: 28px auto 16px; }
+    h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 40px; line-height: 1.05; margin: 0 0 10px; font-weight: 600; }
+    h1 em { color: var(--gold); }
+    .lead { color: rgba(255,255,255,.75); margin: 0; }
+    .wrap { padding: 24px 20px 36px; }
+    .card { display: flex; gap: 14px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-top: -40px; position: relative; }
+    .card img { width: 72px; height: 88px; object-fit: cover; border-radius: 10px; }
+    .card .t { font-weight: 700; }
+    .card .r { font-size: 14px; color: var(--muted); }
+    h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; margin: 30px 0 12px; font-weight: 600; }
+    ol { list-style: none; padding: 0; margin: 0; }
+    li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+    li .n { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 30px; line-height: 1; color: var(--caramel); }
+    li b { display: block; }
+    li span { color: var(--muted); font-size: 15px; }
+    .note { background: var(--paper); border-radius: 12px; padding: 14px; font-size: 15px; margin-top: 18px; }
+    .back { display: block; text-align: center; margin-top: 24px; padding: 16px; border-radius: 14px; background: var(--ink); color: #fff; font-weight: 800; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; font-size: 14px; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20px 30px; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a class="logo" href="/kostium">MAVERO</a>
+    <div class="check" aria-hidden="true">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </div>
+    <h1>Дякуємо, замовлення <em>прийнято</em></h1>
+    <p class="lead">Менеджер зателефонує найближчим часом, щоб підтвердити деталі</p>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <img id="oImg" src="/assets/kostium/260993_0-t.webp" alt="Флісовий костюм">
+      <div>
+        <div class="t">Теплий флісовий костюм</div>
+        <div class="r">Колір: <b id="oColor">шоколад</b></div>
+        <div class="r">Розмір: <b id="oSize">підберемо разом</b></div>
+      </div>
+    </div>
+
+    <h2>Що далі</h2>
+    <ol>
+      <li><div class="n">1</div><div><b>Дзвінок менеджера</b><span>Уточнимо розмір, запишемо місто і відділення Нової Пошти</span></div></li>
+      <li><div class="n">2</div><div><b>Відправка</b><span>Надішлемо посилку і повідомимо номер ТТН</span></div></li>
+      <li><div class="n">3</div><div><b>Оплата при отриманні</b><span>Оглядаєте костюм на пошті і тільки потім платите</span></div></li>
+    </ol>
+
+    <div class="note">📞 Тримайте телефон поруч. Якщо пропустите дзвінок — ми передзвонимо.</div>
+    <a class="back" href="/kostium">← На сайт</a>
+  </div>
+
+  <footer><a href="/privacy">Політика конфіденційності</a></footer>
+</div>
+<script>
+  var s = new URLSearchParams(location.search).get('s') || '';
+  var CM = {"choc": ["шоколад", "260993", "/assets/kostium/260993_0-t.webp"], "mokko": ["мокко", "260992", "/assets/kostium/260992_0-t.webp"], "graphite": ["графіт", "260990", "/assets/kostium/260990_0-t.webp"], "black": ["чорний", "260991", "/assets/kostium/260991_0-t.webp"]}, c = CM[new URLSearchParams(location.search).get('c')];
+  if (c) { document.getElementById('oColor').textContent = c[0]; document.getElementById('oImg').src = c[2]; }
+  if (/^\d\d-\d\d$/.test(s)) document.getElementById('oSize').textContent = s.replace('-', '–');
+</script>
+</body>
+</html>
