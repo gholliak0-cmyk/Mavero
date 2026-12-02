@@ -118,6 +118,19 @@ a{color:inherit}
 .size-table td{font-weight:700;font-variant-numeric:tabular-nums}
 .size-table td:first-child{text-align:left;padding-left:14px;color:var(--muted);font-weight:600}
 .size-table tr.grp td{background:#f3e6d6;color:var(--ink);font-weight:800;text-align:left}
+.fit-title{font-weight:800;font-size:20px;text-align:center;margin:26px 0 6px}
+.fit-sub{font-size:14px;color:var(--muted);text-align:center;margin:0 0 12px}
+.fit-tip{background:var(--bg-soft);border-left:4px solid var(--accent-dark);border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0}
+.fit-calc{background:var(--bg-soft);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin:14px 0}
+.fit-calc h4{margin:0 0 4px;font-size:16px}
+.fit-calc .row{display:flex;gap:8px;margin-top:8px}
+.fit-calc label{flex:1;font-size:13px;color:var(--muted)}
+.fit-calc input{width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;margin-top:4px}
+.fit-res{margin-top:10px;font-weight:700;font-size:15px;min-height:20px}
+.fit-res button{margin-top:8px;width:100%;padding:11px;border:0;border-radius:10px;background:var(--accent-dark);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.size-table td.hl,.size-table th.hl{outline:3px solid var(--accent-dark);outline-offset:-3px}
+details.garment{margin-top:14px}
+details.garment summary{cursor:pointer;font-weight:700;text-align:center;color:var(--muted);font-size:14px;padding:6px}
 .size-note{font-size:14px;color:var(--muted);text-align:center;margin:12px 0 0}
 
 .steps{display:grid;gap:14px}
@@ -241,7 +254,25 @@ footer a{color:var(--muted);text-decoration:underline}
       <tr><td>Розміри</td><td>48–50, 52–54, 56–58, 60–62</td></tr>
       <tr><td>Кольори</td><td>Шоколад, мокко, графіт, чорний</td></tr>
     </table>
-    <div class="size-title">Розмірна сітка (заміри виробу, см)</div>
+    <div class="fit-title">Як обрати розмір</div>
+    <p class="fit-sub">Ваші заміри тіла, см. Виміряйте сантиметром: груди по найвищих точках, стегна по найширшому місцю.</p>
+    <table class="size-table" id="fit-table">
+      <thead><tr><th></th><th>48–50<small>ваш 48, 50</small></th><th>52–54<small>ваш 52, 54</small></th><th>56–58<small>ваш 56, 58</small></th><th>60–62<small>ваш 60, 62</small></th></tr></thead>
+      <tbody>
+        <tr><td>Груди до</td><td>112</td><td>120</td><td>128</td><td>136</td></tr>
+        <tr><td>Стегна до</td><td>110</td><td>118</td><td>126</td><td>134</td></tr>
+      </tbody>
+    </table>
+    <div class="fit-tip">💡 Костюм вільного крою, кофта сидить просторо. Обирайте розмір по стегнах. Брати більший «про запас» не потрібно, він буде завеликий.</div>
+    <div class="fit-calc">
+      <h4>Підберіть розмір за 10 секунд</h4>
+      <div class="row">
+        <label>Обхват грудей, см<input id="fit-bust" type="number" inputmode="numeric" min="70" max="200" placeholder="напр. 110"></label>
+        <label>Обхват стегон, см<input id="fit-hips" type="number" inputmode="numeric" min="70" max="200" placeholder="напр. 120"></label>
+      </div>
+      <div class="fit-res" id="fit-res"></div>
+    </div>
+    <details class="garment"><summary>Заміри самого виробу</summary>
     <table class="size-table">
       <thead><tr><th></th><th>48–50<small>XL–2XL</small></th><th>52–54<small>3XL–4XL</small></th><th>56–58<small>5XL–6XL</small></th><th>60–62<small>7XL–8XL</small></th></tr></thead>
       <tbody>
@@ -255,7 +286,21 @@ footer a{color:var(--muted);text-decoration:underline}
         <tr><td>Довжина</td><td>103</td><td>103</td><td>103</td><td>104</td></tr>
       </tbody>
     </table>
-    <p class="size-note">Не впевнені з розміром? Залиште заявку, менеджер допоможе підібрати.</p>
+    </details>
+    <p class="size-note">Не впевнені з розміром? Оберіть «не знаю, підкажіть», менеджер підбере по ваших замірах.</p>
+    <script>
+    (function(){var D={"cols": ["48\u201350", "52\u201354", "56\u201358", "60\u201362"], "bust": [112, 120, 128, 136], "hips": [110, 118, 126, 134]};
+    var b=document.getElementById('fit-bust'),h=document.getElementById('fit-hips'),r=document.getElementById('fit-res'),t=document.getElementById('fit-table');
+    function hl(i){t.querySelectorAll('.hl').forEach(function(e){e.classList.remove('hl')});if(i<0)return;t.querySelectorAll('tr').forEach(function(tr){var c=tr.children[i+1];if(c)c.classList.add('hl')})}
+    function calc(){var bv=parseFloat(b.value),hv=parseFloat(h.value);var okB=bv>=70&&bv<=200,okH=hv>=70&&hv<=200;
+      if(!okB&&!okH){r.innerHTML='';hl(-1);return}
+      var idx=-1;for(var i=0;i<D.cols.length;i++){if((!okB||bv<=D.bust[i])&&(!okH||hv<=D.hips[i])){idx=i;break}}
+      hl(idx);
+      if(idx<0){r.innerHTML='Ваші заміри більші за нашу сітку. Оберіть «не знаю, підкажіть», менеджер передзвонить і порадить.';return}
+      var s=D.cols[idx];r.innerHTML='Вам підійде розмір <b>'+s+'</b>'+(okB&&okH?'':' (вкажіть і другий замір для точності)')+'<button type="button" id="fit-go">Обрати '+s+' і замовити</button>';
+      document.getElementById('fit-go').onclick=function(){var sel=document.getElementById('size');if(sel){sel.value=s.replace('–','-');sel.dispatchEvent(new Event('change',{bubbles:true}))}var o=document.getElementById('order');if(o)o.scrollIntoView({behavior:'smooth'})};}
+    b.addEventListener('input',calc);h.addEventListener('input',calc);})();
+    </script>
     <a href="#order" class="cta">Замовити по знижці</a>
   </section>
 
