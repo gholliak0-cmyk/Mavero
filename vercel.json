@@ -8,6 +8,16 @@
       "permanent": false
     },
     {
+      "source": "/kostium",
+      "destination": "/kylymok",
+      "permanent": false
+    },
+    {
+      "source": "/dyakuyu-kostium",
+      "destination": "/kylymok",
+      "permanent": false
+    },
+    {
       "source": "/variant-a",
       "destination": "/",
       "permanent": true

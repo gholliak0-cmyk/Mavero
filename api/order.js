@@ -212,6 +212,10 @@ export default async function handler(req, res) {
     if (!b.name || phone.length < 10) {
       return res.status(400).json({ ok: false, error: 'Вкажіть ім’я і телефон' });
     }
+    // Знятий з продажу флісовий костюм (09.12): старі відкриті сторінки не повинні оформлювати замовлення
+    if (orderItems(b).some((x) => /^26099[0-3]$/.test(String(x.code || '')))) {
+      return res.status(410).json({ ok: false, error: 'На жаль, цей товар закінчився' });
+    }
     if (!orderItems(b).some((x) => x.product && x.price > 0)) {
       return res.status(400).json({ ok: false, error: 'Кошик порожній' });
     }
