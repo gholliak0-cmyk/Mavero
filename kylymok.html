@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Танцювальний музичний килимок зі світлом і звуком | Mavero</title>
+<meta name="description" content="Інтерактивний танцювальний килимок для дітей від 3 років: світло, музика, ігрові зони. Дві моделі на вибір. Доставка Новою Поштою 1–3 дні.">
+<meta property="og:type" content="product">
+<meta property="og:url" content="https://maverokids.com/kylymok">
+<meta property="og:site_name" content="Mavero">
+<meta property="og:title" content="Танцювальний музичний килимок: подарунок, від якого дитина не відірветься">
+<meta property="og:description" content="Світло, музика, ігрові зони. Дві моделі на вибір, доставка 1–3 дні.">
+<meta property="og:image" content="https://maverokids.com/assets/kylymok/b_1.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/kylymok/a_2.webp" fetchpriority="high">
+<script>
+  /* Піксель дитячих товарів Mavero (той, що був на змійці/наметі) */
+  (function () {
+    var PIXEL_ID = '1749957856307492';
+    window.track = function () {};
+    window.newEventId = function () {
+      return window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2);
+    };
+    if (!PIXEL_ID) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+    window.track = function (name, params, eventID) {
+      fbq('track', name, params || {}, eventID ? { eventID: eventID } : undefined);
+    };
+  })();
+</script>
+<style>
+:root{
+  --dark:#26282c; --darker:#1c1d20; --cream:#faf8f5; --grey:#eef0f2; --ink:#1f2024; --muted:#6f7278;
+  --accent:#f0782d; --accent-2:#d9591a; --red:#e5322d; --line:#e3e5e8;
+  --radius:18px; --shadow:0 8px 26px rgba(20,20,30,.10);
+  --font:Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#d8dadd}
+body{margin:0 auto;max-width:480px;min-height:100vh;font-family:var(--font);background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{padding:0 16px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.promo{background:var(--red);color:#fff;text-align:center;font-weight:800;font-size:14px;padding:9px 12px;letter-spacing:.02em}
+.offer{background:var(--dark);color:#fff;padding:20px 16px 26px}
+.offer h1{margin:0;text-align:center;font-size:25px;line-height:1.2;font-weight:800;text-transform:uppercase}
+.offer .sub{text-align:center;color:#b9bcc2;font-weight:700;font-size:15px;margin:6px 0 16px}
+.hero{position:relative;border-radius:var(--radius);overflow:hidden}
+.hero img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.hero .sale{position:absolute;top:14px;right:14px;background:var(--red);color:#fff;font-weight:800;font-size:26px;padding:6px 14px;border-radius:12px;transform:rotate(-4deg);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.trust div{background:#34363b;border-radius:14px;padding:12px 6px;text-align:center;font-size:12.5px;font-weight:700;color:#e5e6e9}
+.trust span{display:block;font-size:22px;margin-bottom:4px}
+.prices{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;margin:6px 0 16px}
+.prices .old,.prices .new{border-radius:14px;padding:12px;text-align:center}
+.prices .old{background:#34363b;color:#9fa3aa;font-weight:700;font-size:13px}
+.prices .old b{display:block;color:#c7c9cd;font-size:22px;text-decoration:line-through}
+.prices .new{background:#fff;color:var(--ink);font-size:13px;font-weight:700;border:3px solid var(--accent)}
+.prices .new b{display:block;color:var(--red);font-size:30px;line-height:1.15}
+.prices .new i{font-style:normal;background:var(--red);color:#fff;border-radius:6px;padding:1px 6px;font-size:12px;margin-left:4px}
+.timer-label{text-align:center;font-size:14px;font-weight:700;color:#d2d4d8;margin:0 0 8px}
+.timer{display:flex;justify-content:center;gap:14px}
+.timer .t{text-align:center}
+.timer .t b{display:inline-block;background:#fff;color:var(--ink);font-size:26px;font-weight:800;border-radius:9px;min-width:50px;padding:4px 6px;font-variant-numeric:tabular-nums}
+.timer .t small{display:block;color:#a6a9af;font-size:12px;margin-top:4px;font-weight:600}
+.cta{display:block;width:100%;margin:18px auto 0;background:linear-gradient(180deg,var(--accent),var(--accent-2));color:#fff;font-family:var(--font);font-weight:800;font-size:19px;letter-spacing:.04em;text-transform:uppercase;padding:20px 18px;border-radius:14px;text-decoration:none;border:none;cursor:pointer;text-align:center;box-shadow:0 8px 22px rgba(217,89,26,.45);transition:transform .15s}
+.cta:active{transform:scale(.97)}
+.cta[disabled]{opacity:.7;cursor:default}
+
+.section{padding:34px 16px}
+.section.cream{background:var(--cream)}
+.section.grey{background:var(--grey)}
+.section.dark{background:var(--dark);color:#fff}
+.kicker{text-align:center;color:var(--accent);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
+.section h2{text-align:center;font-size:25px;line-height:1.2;font-weight:800;text-transform:uppercase;margin:0 0 20px}
+.section h2 em{font-style:normal;color:var(--accent)}
+.section p{font-size:16px;margin:0 0 12px}
+.pic{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin:18px 0}
+.pic img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.block-title{font-weight:800;font-size:18px;margin:22px 0 6px;text-transform:uppercase}
+
+.feats{display:grid;gap:12px}
+.feat{display:flex;gap:14px;background:#33353a;border-radius:16px;padding:16px}
+.feat .e{flex:0 0 48px;height:48px;border-radius:14px;background:rgba(240,120,45,.18);display:flex;align-items:center;justify-content:center;font-size:24px}
+.feat h4{margin:0 0 3px;font-size:16px}
+.feat p{margin:0;font-size:14px;color:#c3c6cb}
+
+/* вибір моделі */
+.models{display:grid;gap:18px}
+.model{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:3px solid transparent;transition:border-color .2s}
+.model.sel{border-color:var(--accent)}
+.model .tag{position:absolute;top:12px;left:12px;background:var(--dark);color:#fff;font-weight:800;font-size:12px;padding:5px 10px;border-radius:8px;text-transform:uppercase;letter-spacing:.05em}
+.model .tag.hot{background:var(--red)}
+.model .ph{position:relative}
+.model .ph img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.model .body{padding:16px 18px 20px}
+.model h3{margin:0;font-size:20px;font-weight:800}
+.model .code{color:var(--muted);font-size:13px;font-weight:700;margin:2px 0 10px}
+.model ul{margin:0 0 14px;padding:0;list-style:none}
+.model li{font-size:15px;padding:4px 0 4px 26px;position:relative}
+.model li::before{content:'✓';position:absolute;left:2px;color:var(--accent);font-weight:800}
+.model .pr{display:flex;align-items:baseline;gap:10px}
+.model .pr b{font-size:28px;color:var(--red);font-weight:800}
+.model .pr s{color:var(--muted);font-weight:700}
+.model .who{background:var(--grey);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.model .cta{margin-top:14px;font-size:17px;padding:17px}
+
+.carousel-wrap{position:relative;margin-top:14px}
+.carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px}
+.carousel::-webkit-scrollbar{display:none}
+.carousel img{flex:0 0 100%;width:100%;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:center}
+.carr{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);border:none;box-shadow:0 4px 12px rgba(0,0,0,.2);cursor:pointer;font-size:20px;font-weight:800;color:var(--ink)}
+.carr.prev{left:10px}.carr.next{right:10px}
+
+.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);font-size:14px}
+.cmp th{background:var(--dark);color:#fff;padding:12px 8px;font-size:13px}
+.cmp td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:center;font-weight:700}
+.cmp td:first-child{text-align:left;color:var(--muted);font-weight:600;padding-left:14px}
+.cmp tr:last-child td{border-bottom:none}
+
+.spec{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.spec td{padding:12px 14px;border-bottom:1px solid var(--line);font-size:14.5px;font-weight:700;vertical-align:top}
+.spec td:first-child{color:var(--muted);font-weight:600;width:44%}
+.spec tr:last-child td{border-bottom:none}
+
+.qual{display:grid;gap:10px}
+.qual div{background:#fff;border-radius:14px;padding:14px 16px 14px 46px;position:relative;font-weight:600;font-size:15px;box-shadow:0 3px 12px rgba(0,0,0,.05)}
+.qual div::before{content:'';position:absolute;left:16px;top:17px;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(240,120,45,.2)}
+
+.steps{display:grid;gap:12px}
+.step{display:flex;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 3px 12px rgba(0,0,0,.05)}
+.step .n{flex:0 0 46px;height:46px;border-radius:50%;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+.step h4{margin:0;font-size:16px}
+.step p{margin:0;font-size:14px;color:var(--muted)}
+
+/* оплата */
+.paybox{display:grid;gap:12px}
+.pay{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;color:var(--ink);text-align:left}
+.pay input{margin:3px 0 0;width:20px;height:20px;accent-color:var(--accent);flex:0 0 20px}
+.pay b{display:block;font-size:16px}
+.pay span{display:block;font-size:13.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.pay .save{display:inline-block;background:#e3f6e8;color:#1c7a3a;border-radius:6px;padding:2px 8px;font-size:12.5px;font-weight:800;margin-top:6px}
+.pay.sel{border-color:var(--accent);background:#fff7f1}
+
+.order-form{background:#fff;color:var(--ink);border-radius:var(--radius);padding:22px 18px;margin-top:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.order-form h3{margin:0;text-align:center;font-size:22px;font-weight:800}
+.order-form .hint{text-align:center;color:var(--muted);font-weight:600;margin:4px 0 16px;font-size:14px}
+.lbl{font-weight:800;font-size:14px;margin:16px 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.field{margin-bottom:12px}
+.field input{width:100%;padding:15px 16px;border:2px solid var(--line);border-radius:12px;font-size:16px;background:#fff;font-family:var(--font);color:var(--ink);font-weight:600}
+.field input:focus{border-color:var(--accent);outline:none}
+.field.invalid input{border-color:#c0392b}
+.field-error{display:none;color:#c0392b;font-size:13px;font-weight:700;margin-top:5px}
+.field.invalid .field-error{display:block}
+.mpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mp{border:2px solid var(--line);border-radius:14px;padding:8px;text-align:center;cursor:pointer;background:#fff;font-family:var(--font);color:var(--ink)}
+.mp img{border-radius:10px;aspect-ratio:1/1;object-fit:cover;width:100%;margin-bottom:6px}
+.mp b{display:block;font-size:14px;line-height:1.25}
+.mp small{display:block;color:var(--muted);font-weight:700;font-size:12px}
+.mp .p{color:var(--red);font-weight:800;font-size:17px;margin-top:2px}
+.mp.sel{border-color:var(--accent);background:#fff7f1;box-shadow:0 0 0 3px rgba(240,120,45,.18)}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line);margin-top:16px;padding-top:12px;font-weight:700}
+.total b{font-size:24px;color:var(--red)}
+.form-msg{display:none;font-size:14px;margin-top:12px;text-align:center;font-weight:700;color:#c0392b}
+.safe{text-align:center;font-size:13px;color:var(--muted);margin-top:12px;font-weight:600}
+
+footer{background:var(--darker);color:#9a9da3;text-align:center;font-size:13px;padding:26px 16px 110px;font-weight:600}
+footer b{display:block;color:#fff;letter-spacing:5px;font-size:15px;margin-bottom:8px}
+footer a{color:#9a9da3}
+
+.sticky{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:#fff;box-shadow:0 -6px 24px rgba(0,0,0,.14);padding:10px 14px;display:none;z-index:50}
+.sticky.show{display:block}
+.sticky .cta{margin:0;padding:17px;font-size:16px}
+.section,.lazy{content-visibility:auto;contain-intrinsic-size:auto 900px}
+#order{content-visibility:visible}
+</style>
+</head>
+<body>
+
+<div class="promo">🎄 ПОДАРУНОК ДО НОВОГО РОКУ · ВСТИГНІТЬ ОТРИМАТИ ДО СВЯТ</div>
+
+<header class="offer" id="top">
+  <h1>Танцювальний музичний килимок</h1>
+  <p class="sub">зі світлом і звуком · 2 моделі на вибір</p>
+  <div class="hero">
+    <img src="/assets/kylymok/a_2.webp" alt="Діти танцюють на музичному килимку" width="900" height="900" fetchpriority="high">
+    <div class="sale" data-off>−30%</div>
+  </div>
+  <div class="trust">
+    <div><span>🛡️</span>Гарантія якості</div>
+    <div><span>🚚</span>Доставка 1–3 дні</div>
+    <div><span>💳</span>Передоплата або при отриманні</div>
+  </div>
+  <div class="prices" id="priceTop">
+    <div class="old">Звичайна ціна<b><span data-old-min>1999</span> грн</b></div>
+    <div class="new">Ціна зі знижкою <i data-off>−30%</i><b>від <span data-min>1399</span> грн</b></div>
+  </div>
+  <p class="timer-label">Знижка діє ще:</p>
+  <div class="timer">
+    <div class="t"><b class="cd-h">00</b><small>годин</small></div>
+    <div class="t"><b class="cd-m">00</b><small>хвилин</small></div>
+    <div class="t"><b class="cd-s">00</b><small>секунд</small></div>
+  </div>
+  <a href="#models" class="cta">Обрати модель</a>
+</header>
+
+<section class="section cream">
+  <p class="kicker">Про товар</p>
+  <h2>Дитина <em>танцює</em> замість мультиків</h2>
+  <p>Інтерактивна гра для дітей від 3 років, де треба танцювати, рухатися й реагувати на сигнали. Дитина наступає на кольорові зони, а килимок відповідає світлом і музикою.</p>
+  <div class="pic"><img src="/assets/kylymok/a_5.webp" loading="lazy" decoding="async" alt="Мама дивиться, як донька грає на килимку" width="900" height="900"></div>
+  <div class="block-title">Розвиває, поки грає</div>
+  <p>Гра тренує координацію, увагу, швидкість реакції й відчуття ритму. А ще дитина витрачає енергію вдома, коли надворі холодно.</p>
+  <div class="block-title">Займає мало місця</div>
+  <p>Після гри килимок складається й ховається в шафу. Нековзна основа тримає його на підлозі, поверхню легко протерти вологою ганчіркою.</p>
+  <a href="#models" class="cta">Хочу такий килимок</a>
+</section>
+
+<section class="section dark">
+  <p class="kicker">Переваги</p>
+  <h2>Чому батьки його обирають</h2>
+  <div class="feats">
+    <div class="feat"><div class="e">🎵</div><div><h4>Музика і ритм</h4><p>Вбудовані мелодії та гра під музику</p></div></div>
+    <div class="feat"><div class="e">💡</div><div><h4>Світлові ефекти</h4><p>Зони і панель підсвічуються та підказують, куди ступити</p></div></div>
+    <div class="feat"><div class="e">👣</div><div><h4>Сенсорні зони</h4><p>Килимок реагує на кожен крок</p></div></div>
+    <div class="feat"><div class="e">🏃</div><div><h4>Активний рух</h4><p>Енергія йде в гру, а не в беготню по квартирі</p></div></div>
+    <div class="feat"><div class="e">🎁</div><div><h4>Готовий подарунок</h4><p>Заводська коробка, можна дарувати одразу</p></div></div>
+  </div>
+</section>
+
+<section class="section grey" id="models">
+  <p class="kicker">Оберіть модель</p>
+  <h2>Дві моделі: <em>для кого яка</em></h2>
+  <div class="models">
+
+    <div class="model" data-model="SLW9715">
+      <div class="ph"><span class="tag">Для малюків</span>
+        <div class="carousel-wrap">
+          <div class="carousel">
+            <img src="/assets/kylymok/a_1.webp" loading="lazy" decoding="async" alt="Dancing Challenge з цифрами 1–9" width="900" height="900">
+            <img src="/assets/kylymok/a_3.webp" loading="lazy" decoding="async" alt="Функції моделі Dancing Challenge" width="900" height="900">
+            <img src="/assets/kylymok/a_4.webp" loading="lazy" decoding="async" alt="Ігрові зони з цифрами" width="900" height="900">
+            <img src="/assets/kylymok/a_6.webp" loading="lazy" decoding="async" alt="Панель з кнопками 1–9" width="900" height="900">
+            <img src="/assets/kylymok/a_7.webp" loading="lazy" decoding="async" alt="Килимок складається" width="900" height="900">
+          </div>
+          <button class="carr prev" type="button" onclick="cMove(this,-1)" aria-label="Попереднє фото">‹</button>
+          <button class="carr next" type="button" onclick="cMove(this,1)" aria-label="Наступне фото">›</button>
+        </div>
+      </div>
+      <div class="body">
+        <h3>Dancing Challenge</h3>
+        <div class="code">Модель SLW9715 · 86×86 см</div>
+        <ul>
+          <li>9 ігрових зон з цифрами 1–9</li>
+          <li>Вчить цифри під час гри</li>
+          <li>Світло та звук, панель з кнопками</li>
+          <li>Для дітей від 3 років</li>
+        </ul>
+        <div class="pr"><b><span data-p="SLW9715">1399</span> грн</b><s><span data-o="SLW9715">1999</span> грн</s></div>
+        <div class="who">👶 Для малюків 3–6 років: прості правила і великі цифри</div>
+        <a href="#order" class="cta" data-pick="SLW9715">Обрати цю модель</a>
+      </div>
+    </div>
+
+    <div class="model" data-model="SLW9937">
+      <div class="ph"><span class="tag hot">Більше функцій</span>
+        <div class="carousel-wrap">
+          <div class="carousel">
+            <img src="/assets/kylymok/b_1.webp" loading="lazy" decoding="async" alt="Dance Party Playmat 95×95" width="900" height="900">
+            <img src="/assets/kylymok/b_3.webp" loading="lazy" decoding="async" alt="Хлопчик грає на Dance Party Playmat" width="900" height="900">
+            <img src="/assets/kylymok/b_2.webp" loading="lazy" decoding="async" alt="Зона підсвічується під ногою" width="900" height="900">
+            <img src="/assets/kylymok/b_5.webp" loading="lazy" decoding="async" alt="Панель з дисплеєм і підсвіткою" width="900" height="900">
+            <img src="/assets/kylymok/b_6.webp" loading="lazy" decoding="async" alt="Гра руками й ногами" width="900" height="900">
+            <img src="/assets/kylymok/b_4.webp" loading="lazy" decoding="async" alt="Килимок у складеному вигляді" width="900" height="900">
+          </div>
+          <button class="carr prev" type="button" onclick="cMove(this,-1)" aria-label="Попереднє фото">‹</button>
+          <button class="carr next" type="button" onclick="cMove(this,1)" aria-label="Наступне фото">›</button>
+        </div>
+      </div>
+      <div class="body">
+        <h3>Dance Party Playmat</h3>
+        <div class="code">Модель SLW9937 · 95×95 см</div>
+        <ul>
+          <li>Більший розмір: 95×95 см</li>
+          <li>3 ігрові режими і 8 рівнів складності</li>
+          <li>8 мелодій + AUX для своєї музики</li>
+          <li>Панель з дисплеєм, регулювання гучності</li>
+          <li>Для дітей 3–12 років</li>
+        </ul>
+        <div class="pr"><b><span data-p="SLW9937">1599</span> грн</b><s><span data-o="SLW9937">2299</span> грн</s></div>
+        <div class="who">🧒 Для дітей 5–12 років і гри всією сім'єю: складність росте разом з дитиною</div>
+        <a href="#order" class="cta" data-pick="SLW9937">Обрати цю модель</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section cream">
+  <p class="kicker">Порівняння</p>
+  <h2>Чим відрізняються</h2>
+  <table class="cmp">
+    <tr><th></th><th>Dancing Challenge</th><th>Dance Party</th></tr>
+    <tr><td>Модель</td><td>SLW9715</td><td>SLW9937</td></tr>
+    <tr><td>Розмір</td><td>86×86 см</td><td>95×95 см</td></tr>
+    <tr><td>Ігрові зони</td><td>9 цифр</td><td>стрілки, руки, ноги</td></tr>
+    <tr><td>Режими гри</td><td>музичні ігри</td><td>3 режими</td></tr>
+    <tr><td>Рівні складності</td><td>—</td><td>8</td></tr>
+    <tr><td>Своя музика (AUX)</td><td>—</td><td>✓</td></tr>
+    <tr><td>Вік</td><td>від 3 років</td><td>3–12 років</td></tr>
+    <tr><td>Ціна</td><td><span data-p="SLW9715">1399</span> грн</td><td><span data-p="SLW9937">1599</span> грн</td></tr>
+  </table>
+</section>
+
+<section class="section grey">
+  <p class="kicker">Характеристики</p>
+  <h2>Що спільне в обох</h2>
+  <table class="spec">
+    <tr><td>Тип</td><td>Інтерактивний танцювальний килимок</td></tr>
+    <tr><td>Ефекти</td><td>Світлові та звукові</td></tr>
+    <tr><td>Керування</td><td>Електронна панель</td></tr>
+    <tr><td>Матеріал</td><td>Міцний полімерний матеріал</td></tr>
+    <tr><td>Основа</td><td>Нековзна</td></tr>
+    <tr><td>Живлення</td><td>3 батарейки AA (не входять у комплект)</td></tr>
+    <tr><td>Конструкція</td><td>Складана, легко зберігати</td></tr>
+    <tr><td>Комплект</td><td>Килимок, панель керування, заводська коробка</td></tr>
+  </table>
+</section>
+
+<section class="section cream">
+  <p class="kicker">Якість</p>
+  <h2>Зручний, міцний, компактний</h2>
+  <div class="pic"><img src="/assets/kylymok/b_6.webp" loading="lazy" decoding="async" alt="Дівчинка грає на килимку" width="900" height="900"></div>
+  <div class="qual">
+    <div>Поверхня витримує стрибки й активні танці</div>
+    <div>Легко очищається вологою ганчіркою</div>
+    <div>Нековзна основа тримає килимок на підлозі</div>
+    <div>Складається і займає мало місця</div>
+  </div>
+</section>
+
+<section class="section grey">
+  <p class="kicker">Просто і швидко</p>
+  <h2>Як замовити?</h2>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><div><h4>Заявка</h4><p>Оберіть модель і спосіб оплати у формі нижче</p></div></div>
+    <div class="step"><div class="n">02</div><div><h4>Дзвінок</h4><p>Менеджер підтвердить замовлення й запише відділення Нової Пошти</p></div></div>
+    <div class="step"><div class="n">03</div><div><h4>Відправка</h4><p>Відправляємо в день підтвердження, доставка 1–3 дні</p></div></div>
+    <div class="step"><div class="n">04</div><div><h4>Отримання</h4><p>Забираєте посилку. З передоплатою ви не платите комісію пошти</p></div></div>
+  </div>
+</section>
+
+<section class="section dark" id="order">
+  <h2 style="margin-bottom:6px">Оформіть замовлення</h2>
+  <p class="timer-label" style="margin-top:10px">Знижка діє ще:</p>
+  <div class="timer">
+    <div class="t"><b class="cd-h">00</b><small>годин</small></div>
+    <div class="t"><b class="cd-m">00</b><small>хвилин</small></div>
+    <div class="t"><b class="cd-s">00</b><small>секунд</small></div>
+  </div>
+
+  <form class="order-form" id="orderForm" novalidate>
+    <h3>Ваше замовлення</h3>
+    <p class="hint">Менеджер зателефонує для підтвердження</p>
+    <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+    <div class="lbl">1. Модель</div>
+    <div class="mpick">
+      <button type="button" class="mp" data-m="SLW9715"><img src="/assets/kylymok/a_1.webp" alt="" loading="lazy"><b>Dancing Challenge</b><small>86×86 · цифри 1–9</small><div class="p"><span data-p="SLW9715">1399</span> грн</div></button>
+      <button type="button" class="mp" data-m="SLW9937"><img src="/assets/kylymok/b_1.webp" alt="" loading="lazy"><b>Dance Party</b><small>95×95 · 3 режими, AUX</small><div class="p"><span data-p="SLW9937">1599</span> грн</div></button>
+    </div>
+
+    <div class="lbl">2. Оплата</div>
+    <div class="paybox">
+      <label class="pay sel"><input type="radio" name="pay" value="prepay" checked><div><b>Повна передоплата на картку</b><span>Реквізити надішле менеджер після дзвінка. Отримуєте посилку без доплат.</span><em class="save">Без комісії за накладений платіж</em></div></label>
+      <label class="pay"><input type="radio" name="pay" value="cod"><div><b>Оплата при отриманні</b><span>Накладений платіж на Новій Пошті. Пошта бере за нього окрему комісію.</span></div></label>
+    </div>
+
+    <div class="lbl">3. Контакти</div>
+    <div class="field" id="nameField">
+      <input type="text" id="name" placeholder="Ваше ім'я" autocomplete="name" maxlength="40" aria-label="Ім'я">
+      <div class="field-error">Вкажіть, будь ласка, ім'я</div>
+    </div>
+    <div class="field" id="phoneField">
+      <input type="tel" id="phone" inputmode="tel" autocomplete="tel" placeholder="Ваш телефон" aria-label="Телефон">
+      <div class="field-error">Введіть повний номер телефону</div>
+    </div>
+
+    <div class="total"><span id="tName">Dance Party Playmat</span><b><span id="tPrice">1599</span> грн</b></div>
+    <button type="submit" class="cta" id="submitBtn">Замовити</button>
+    <div class="form-msg" id="sendError" role="alert"></div>
+    <p class="safe">🔒 Ваші дані в безпеці й не передаються третім особам</p>
+  </form>
+</section>
+
+<footer><b>MAVERO</b><a href="/privacy">Політика конфіденційності</a> · <a href="/dostavka">Доставка</a> · <a href="/povernennya">Повернення</a><br>Всі права захищено © <span id="year">2026</span></footer>
+
+<div class="sticky" id="sticky"><a href="#order" class="cta">Замовити зі знижкою</a></div>
+
+<script>
+  var PRODUCT = 'kylymok';
+  /* ціни тут — міняти лише в цьому місці */
+  var MODELS = {
+    SLW9715: { name: 'Dancing Challenge', full: 'Танцювальний килимок Dancing Challenge 86×86', price: 1399, old: 1999, key: 'dc' },
+    SLW9937: { name: 'Dance Party Playmat', full: 'Танцювальний килимок Dance Party Playmat 95×95', price: 1599, old: 2299, key: 'dp' }
+  };
+  var PAY = { prepay: 'Повна передоплата', cod: 'Накладений платіж' };
+  var current = 'SLW9937';
+
+  Object.keys(MODELS).forEach(function (k) {
+    document.querySelectorAll('[data-p="' + k + '"]').forEach(function (el) { el.textContent = MODELS[k].price; });
+    document.querySelectorAll('[data-o="' + k + '"]').forEach(function (el) { el.textContent = MODELS[k].old; });
+  });
+  var minK = Object.keys(MODELS).sort(function (a, b) { return MODELS[a].price - MODELS[b].price; })[0];
+  document.querySelectorAll('[data-min]').forEach(function (el) { el.textContent = MODELS[minK].price; });
+  document.querySelectorAll('[data-old-min]').forEach(function (el) { el.textContent = MODELS[minK].old; });
+  document.querySelectorAll('[data-off]').forEach(function (el) { el.textContent = '−' + Math.round((1 - MODELS[minK].price / MODELS[minK].old) * 100) + '%'; });
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function pick(k) {
+    current = k;
+    document.querySelectorAll('.mp').forEach(function (b) { b.classList.toggle('sel', b.dataset.m === k); });
+    document.querySelectorAll('.model').forEach(function (m) { m.classList.toggle('sel', m.dataset.model === k); });
+    document.getElementById('tName').textContent = MODELS[k].name;
+    document.getElementById('tPrice').textContent = MODELS[k].price;
+  }
+  pick(current);
+  document.querySelectorAll('.mp').forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.m); }); });
+  document.querySelectorAll('[data-pick]').forEach(function (a) { a.addEventListener('click', function () { pick(a.dataset.pick); }); });
+  document.querySelectorAll('.pay input').forEach(function (r) {
+    r.addEventListener('change', function () {
+      document.querySelectorAll('.pay').forEach(function (l) { l.classList.toggle('sel', l.querySelector('input').checked); });
+    });
+  });
+
+  /* Таймер: до кінця доби */
+  (function () {
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function tick() {
+      var now = new Date(), end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      var left = Math.max(0, Math.floor((end - now) / 1000));
+      var v = { h: pad(Math.floor(left / 3600)), m: pad(Math.floor(left % 3600 / 60)), s: pad(left % 60) };
+      ['h', 'm', 's'].forEach(function (k) { document.querySelectorAll('.cd-' + k).forEach(function (el) { el.textContent = v[k]; }); });
+    }
+    tick(); setInterval(tick, 1000);
+  })();
+
+  function cMove(btn, dir) {
+    var t = btn.closest('.carousel-wrap').querySelector('.carousel'), max = t.scrollWidth - t.clientWidth;
+    if (dir > 0 && t.scrollLeft >= max - 2) t.scrollTo({ left: 0, behavior: 'smooth' });
+    else if (dir < 0 && t.scrollLeft <= 2) t.scrollTo({ left: max, behavior: 'smooth' });
+    else t.scrollBy({ left: dir * t.clientWidth, behavior: 'smooth' });
+  }
+
+  var sticky = document.getElementById('sticky'), orderSec = document.getElementById('order');
+  function updSticky() {
+    var top = document.getElementById('priceTop').getBoundingClientRect(), o = orderSec.getBoundingClientRect();
+    sticky.classList.toggle('show', top.bottom < 0 && !(o.top < innerHeight && o.bottom > 0));
+  }
+  addEventListener('scroll', updSticky, { passive: true }); updSticky();
+
+  /* Маска телефону: +38 (0XX) XXX-XX-XX */
+  var PREFIX = '+38 (0', phone = document.getElementById('phone');
+  function localDigits(raw) { var d = String(raw).replace(/\D/g, ''); if (d.indexOf('380') === 0) d = d.slice(3); return d.replace(/^0+/, '').slice(0, 9); }
+  function formatPhone(d) { var o = PREFIX + d.slice(0, 2); if (d.length > 2) o += ') ' + d.slice(2, 5); if (d.length > 5) o += '-' + d.slice(5, 7); if (d.length > 7) o += '-' + d.slice(7, 9); return o; }
+  phone.addEventListener('focus', function () { if (!phone.value) phone.value = PREFIX; });
+  phone.addEventListener('blur', function () { if (localDigits(phone.value) === '') phone.value = ''; });
+  phone.addEventListener('keydown', function (e) { if (e.key === 'Backspace' && phone.selectionStart <= PREFIX.length && phone.selectionEnd === phone.selectionStart) e.preventDefault(); });
+  phone.addEventListener('input', function () { var d = localDigits(phone.value); phone.value = formatPhone(d); if (d.length === 9) document.getElementById('phoneField').classList.remove('invalid'); });
+  var nameInput = document.getElementById('name');
+  nameInput.addEventListener('input', function () {
+    var clean = nameInput.value.replace(/[^A-Za-zА-Яа-яІіЇїЄєҐґЁёЪъЫыЭэ' ’ʼ-]/g, '').replace(/\s{2,}/g, ' ');
+    if (clean !== nameInput.value) nameInput.value = clean;
+    if (/[A-Za-zА-Яа-яІіЇїЄєҐґ]/.test(nameInput.value)) document.getElementById('nameField').classList.remove('invalid');
+  });
+
+  var form = document.getElementById('orderForm'), btn = document.getElementById('submitBtn'), errBox = document.getElementById('sendError'), sending = false;
+  form.addEventListener('focusin', function once() {
+    window.track('InitiateCheckout', { value: MODELS[current].price, currency: 'UAH', content_ids: [current], content_type: 'product' });
+    form.removeEventListener('focusin', once);
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    var name = nameInput.value.trim();
+    if (!/[A-Za-zА-Яа-яІіЇїЄєҐґ]/.test(name)) name = '';
+    var digits = localDigits(phone.value);
+    document.getElementById('nameField').classList.toggle('invalid', !name);
+    document.getElementById('phoneField').classList.toggle('invalid', digits.length !== 9);
+    if (!name || digits.length !== 9) { (name ? phone : nameInput).focus(); return; }
+
+    sending = true; btn.disabled = true; btn.textContent = 'Відправляємо…'; errBox.style.display = 'none';
+    var eventId = window.newEventId(), m = MODELS[current];
+    var pay = form.querySelector('input[name="pay"]:checked').value;
+    var order = { type: 'order', pixel: 'toys', name: name, phone: '380' + digits, website: document.getElementById('website').value, event_id: eventId,
+      payment: PAY[pay], items: [{ product: m.full, colour: m.name, code: current, price: m.price, qty: 1 }] };
+    function fail(msg) {
+      sending = false; btn.disabled = false; btn.textContent = 'Замовити';
+      errBox.textContent = msg || 'Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз.';
+      errBox.style.display = 'block';
+    }
+    fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(order) })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          if (!r.ok || !d.ok) return fail(d.error);
+          location.href = '/dyakuyu-' + PRODUCT + '?' + new URLSearchParams({ m: m.key, p: pay, e: eventId }).toString();
+        });
+      }).catch(function () { fail(); });
+  });
+</script>
+</body>
+</html>

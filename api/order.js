@@ -41,6 +41,7 @@ function orderMessage(b, phone) {
       `🔢 Кількість: ${x.qty} × ${money(x.price)}`,
     ]),
     `💰 Сума: <b>${money(total)}</b>`,
+    b.payment ? `💳 Оплата: <b>${esc(b.payment)}</b>` : null,
     '',
     '<b>Отримувач</b>',
     `👤 ${esc(b.name)}`,
@@ -92,7 +93,11 @@ const sha = (v) => createHash('sha256').update(String(v).trim().toLowerCase()).d
 const cookie = (req, name) => (String(req.headers.cookie || '').match(new RegExp('(?:^|; )' + name + '=([^;]*)')) || [])[1];
 
 async function sendToMeta(req, b, phone) {
-  const { META_PIXEL_ID: pixel, META_CAPI_TOKEN: token, META_TEST_CODE: testCode } = process.env;
+  // Іграшки (pixel: 'toys') мають свій піксель: META_PIXEL_ID_TOYS + META_CAPI_TOKEN_TOYS. Немає змінних — CAPI для них не шлемо.
+  const env = process.env, toys = b.pixel === 'toys';
+  const pixel = toys ? env.META_PIXEL_ID_TOYS : env.META_PIXEL_ID;
+  const token = toys ? env.META_CAPI_TOKEN_TOYS : env.META_CAPI_TOKEN;
+  const testCode = env.META_TEST_CODE;
   if (!pixel || !token || !b.event_id) return;
   const digits = phone.replace(/\D/g, '');
   const ph = digits.length === 10 ? '38' + digits : digits;
@@ -236,7 +241,7 @@ export default async function handler(req, res) {
         items.map((x) => x.product).join(' + '), items.map((x) => x.colour || '').join(' + '), items.map((x) => x.size || '').join(' + '),
         items.map((x) => x.code || '').join(' + '), items.reduce((a, x) => a + x.qty, 0),
         items.reduce((a, x) => a + x.price * x.qty, 0), String(b.name || '').trim(), uaPhone(phone),
-        String(b.comment || '').trim().slice(0, 500)]),
+        [b.payment ? 'Оплата: ' + String(b.payment).slice(0, 60) : '', String(b.comment || '').trim()].filter(Boolean).join(' · ').slice(0, 500)]),
     ]);
   } else if (b.type === 'consult') {
     await Promise.all([
