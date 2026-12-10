@@ -13,9 +13,6 @@
 <meta property="og:image" content="https://maverokids.com/assets/kylymok/b_1.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/kylymok/a_2.webp" fetchpriority="high">
 <script>
   /* Піксель дитячих товарів Mavero (той, що був на змійці/наметі) */
@@ -43,7 +40,7 @@
   --dark:#26282c; --darker:#1c1d20; --cream:#faf8f5; --grey:#eef0f2; --ink:#1f2024; --muted:#6f7278;
   --accent:#f0782d; --accent-2:#d9591a; --red:#e5322d; --line:#e3e5e8;
   --radius:18px; --shadow:0 8px 26px rgba(20,20,30,.10);
-  --font:Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:#d8dadd}
@@ -145,14 +142,6 @@ a{color:inherit}
 .step h4{margin:0;font-size:16px}
 .step p{margin:0;font-size:14px;color:var(--muted)}
 
-/* оплата */
-.paybox{display:grid;gap:12px}
-.pay{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;color:var(--ink);text-align:left}
-.pay input{margin:3px 0 0;width:20px;height:20px;accent-color:var(--accent);flex:0 0 20px}
-.pay b{display:block;font-size:16px}
-.pay span{display:block;font-size:13.5px;color:var(--muted);font-weight:600;margin-top:2px}
-.pay .save{display:inline-block;background:#e3f6e8;color:#1c7a3a;border-radius:6px;padding:2px 8px;font-size:12.5px;font-weight:800;margin-top:6px}
-.pay.sel{border-color:var(--accent);background:#fff7f1}
 
 .order-form{background:#fff;color:var(--ink);border-radius:var(--radius);padding:22px 18px;margin-top:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .order-form h3{margin:0;text-align:center;font-size:22px;font-weight:800}
@@ -355,10 +344,10 @@ footer a{color:#9a9da3}
   <p class="kicker">Просто і швидко</p>
   <h2>Як замовити?</h2>
   <div class="steps">
-    <div class="step"><div class="n">01</div><div><h4>Заявка</h4><p>Оберіть модель і спосіб оплати у формі нижче</p></div></div>
+    <div class="step"><div class="n">01</div><div><h4>Заявка</h4><p>Оберіть модель і залиште номер телефону</p></div></div>
     <div class="step"><div class="n">02</div><div><h4>Дзвінок</h4><p>Менеджер підтвердить замовлення й запише відділення Нової Пошти</p></div></div>
     <div class="step"><div class="n">03</div><div><h4>Відправка</h4><p>Відправляємо в день підтвердження, доставка 1–3 дні</p></div></div>
-    <div class="step"><div class="n">04</div><div><h4>Отримання</h4><p>Забираєте посилку. З передоплатою ви не платите комісію пошти</p></div></div>
+    <div class="step"><div class="n">04</div><div><h4>Отримання</h4><p>Забираєте посилку на Новій Пошті</p></div></div>
   </div>
 </section>
 
@@ -378,17 +367,11 @@ footer a{color:#9a9da3}
 
     <div class="lbl">1. Модель</div>
     <div class="mpick">
-      <button type="button" class="mp" data-m="SLW9715"><img src="/assets/kylymok/a_1.webp" alt="" loading="lazy"><b>Dancing Challenge</b><small>86×86 · цифри 1–9</small><div class="p"><span data-p="SLW9715">1360</span> грн</div></button>
-      <button type="button" class="mp" data-m="SLW9937"><img src="/assets/kylymok/b_1.webp" alt="" loading="lazy"><b>Dance Party</b><small>95×95 · 3 режими, AUX</small><div class="p"><span data-p="SLW9937">1549</span> грн</div></button>
+      <button type="button" class="mp" data-m="SLW9715"><img src="/assets/kylymok/a_1_s.webp" alt="" loading="lazy" decoding="async" width="240" height="240"><b>Dancing Challenge</b><small>86×86 · цифри 1–9</small><div class="p"><span data-p="SLW9715">1360</span> грн</div></button>
+      <button type="button" class="mp" data-m="SLW9937"><img src="/assets/kylymok/b_1_s.webp" alt="" loading="lazy" decoding="async" width="240" height="240"><b>Dance Party</b><small>95×95 · 3 режими, AUX</small><div class="p"><span data-p="SLW9937">1549</span> грн</div></button>
     </div>
 
-    <div class="lbl">2. Оплата</div>
-    <div class="paybox">
-      <label class="pay sel"><input type="radio" name="pay" value="prepay" checked><div><b>Повна передоплата на картку</b><span>Реквізити надішле менеджер після дзвінка. Отримуєте посилку без доплат.</span><em class="save">Без комісії за накладений платіж</em></div></label>
-      <label class="pay"><input type="radio" name="pay" value="cod"><div><b>Оплата при отриманні</b><span>Накладений платіж на Новій Пошті. Пошта бере за нього окрему комісію.</span></div></label>
-    </div>
-
-    <div class="lbl">3. Контакти</div>
+    <div class="lbl">2. Контакти</div>
     <div class="field" id="nameField">
       <input type="text" id="name" placeholder="Ваше ім'я" autocomplete="name" maxlength="40" aria-label="Ім'я">
       <div class="field-error">Вкажіть, будь ласка, ім'я</div>
@@ -416,7 +399,6 @@ footer a{color:#9a9da3}
     SLW9715: { name: 'Dancing Challenge', full: 'Танцювальний килимок Dancing Challenge 86×86', price: 1360, old: 1999, key: 'dc' },
     SLW9937: { name: 'Dance Party Playmat', full: 'Танцювальний килимок Dance Party Playmat 95×95', price: 1549, old: 2299, key: 'dp' }
   };
-  var PAY = { prepay: 'Повна передоплата', cod: 'Накладений платіж' };
   var current = 'SLW9937';
 
   Object.keys(MODELS).forEach(function (k) {
@@ -439,11 +421,6 @@ footer a{color:#9a9da3}
   pick(current);
   document.querySelectorAll('.mp').forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.m); }); });
   document.querySelectorAll('[data-pick]').forEach(function (a) { a.addEventListener('click', function () { pick(a.dataset.pick); }); });
-  document.querySelectorAll('.pay input').forEach(function (r) {
-    r.addEventListener('change', function () {
-      document.querySelectorAll('.pay').forEach(function (l) { l.classList.toggle('sel', l.querySelector('input').checked); });
-    });
-  });
 
   /* Таймер: до кінця доби */
   (function () {
@@ -503,9 +480,8 @@ footer a{color:#9a9da3}
 
     sending = true; btn.disabled = true; btn.textContent = 'Відправляємо…'; errBox.style.display = 'none';
     var eventId = window.newEventId(), m = MODELS[current];
-    var pay = form.querySelector('input[name="pay"]:checked').value;
     var order = { type: 'order', pixel: 'toys', name: name, phone: '380' + digits, website: document.getElementById('website').value, event_id: eventId,
-      payment: PAY[pay], items: [{ product: m.full, colour: m.name, code: current, price: m.price, qty: 1 }] };
+      items: [{ product: m.full, colour: m.name, code: current, price: m.price, qty: 1 }] };
     function fail(msg) {
       sending = false; btn.disabled = false; btn.textContent = 'Замовити';
       errBox.textContent = msg || 'Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз.';
@@ -515,7 +491,7 @@ footer a{color:#9a9da3}
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (d) {
           if (!r.ok || !d.ok) return fail(d.error);
-          location.href = '/dyakuyu-' + PRODUCT + '?' + new URLSearchParams({ m: m.key, p: pay, e: eventId }).toString();
+          location.href = '/dyakuyu-' + PRODUCT + '?' + new URLSearchParams({ m: m.key, e: eventId }).toString();
         });
       }).catch(function () { fail(); });
   });
