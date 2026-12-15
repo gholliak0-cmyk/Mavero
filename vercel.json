@@ -4,6 +4,17 @@
   "redirects": [
     {
       "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "rizdvo.maverokids.com"
+        }
+      ],
+      "destination": "/rizdvo",
+      "permanent": false
+    },
+    {
+      "source": "/",
       "destination": "/kylymok",
       "permanent": false,
       "missing": [
@@ -32,18 +43,6 @@
       "source": "/variant-a/:path*",
       "destination": "/",
       "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "rizdvo.maverokids.com"
-        }
-      ],
-      "destination": "/rizdvo"
     }
   ]
 }
