@@ -5,7 +5,13 @@
     {
       "source": "/",
       "destination": "/kylymok",
-      "permanent": false
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "rizdvo.maverokids.com"
+        }
+      ]
     },
     {
       "source": "/kostium",
@@ -26,6 +32,18 @@
       "source": "/variant-a/:path*",
       "destination": "/",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "rizdvo.maverokids.com"
+        }
+      ],
+      "destination": "/rizdvo"
     }
   ]
 }

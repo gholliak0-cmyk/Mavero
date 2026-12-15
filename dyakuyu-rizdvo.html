@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+<meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <title>Дякуємо за замовлення — MAVERO</title>
+  <meta name="robots" content="noindex">
+  <script>
+    /* Purchase один раз на eventId (той самий id надсилає сервер через CAPI) */
+    var M = { x1: ['Різдвяне селище з потягом · 1 шт', 'W890C', 1190, '/assets/rizdvo/r_1.jpg'], x2: ['Різдвяне селище з потягом · 2 шт', 'W890C', 2060, '/assets/rizdvo/r_1.jpg'] };
+    var Q = new URLSearchParams(location.search), CUR = M[Q.get('m')] || M.x1;
+    (function () {
+      var PIXEL_ID = '1749957856307492';
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', PIXEL_ID);
+      fbq('track', 'PageView');
+      var eventId = Q.get('e');
+      if (!eventId) return;
+      var key = 'purchase-' + eventId, sent = false;
+      try { sent = sessionStorage.getItem(key) === '1'; } catch (x) {}
+      if (sent) return;
+      fbq('track', 'Purchase', { value: CUR[2], currency: 'UAH', content_type: 'product', num_items: CUR[2] > 1500 ? 2 : 1, content_ids: [CUR[1]] }, { eventID: eventId });
+      try { sessionStorage.setItem(key, '1'); } catch (x) {}
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #d8dadd; color: #1f2024; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.55; }
+    .page { max-width: 480px; margin: 0 auto; min-height: 100vh; background: #faf8f5; }
+    .top { background: #26282c; color: #fff; padding: 22px 20px 46px; text-align: center; }
+    .logo { font-weight: 800; font-size: 20px; letter-spacing: 7px; color: #fff; text-decoration: none; }
+    .check { width: 64px; height: 64px; border-radius: 50%; background: #f0782d; display: flex; align-items: center; justify-content: center; margin: 26px auto 14px; }
+    h1 { font-size: 28px; line-height: 1.15; margin: 0 0 8px; text-transform: uppercase; }
+    .lead { color: #c3c6cb; margin: 0; }
+    .wrap { padding: 0 18px 36px; }
+    .card { display: flex; gap: 14px; align-items: center; background: #fff; border-radius: 16px; padding: 12px; margin-top: -30px; position: relative; box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+    .card img { width: 80px; height: 80px; object-fit: cover; border-radius: 12px; }
+    .card .t { font-weight: 800; }
+    .card .r { font-size: 14px; color: #6f7278; }
+    .pay { background: #fff7f1; border: 2px solid #f0782d; border-radius: 14px; padding: 14px; margin-top: 18px; font-size: 15px; }
+    h2 { font-size: 20px; margin: 28px 0 8px; text-transform: uppercase; }
+    ol { list-style: none; padding: 0; margin: 0; }
+    li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid #e3e5e8; }
+    li .n { width: 34px; height: 34px; border-radius: 50%; background: #26282c; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    li b { display: block; }
+    li span { color: #6f7278; font-size: 15px; }
+    .back { display: block; text-align: center; margin-top: 24px; padding: 16px; border-radius: 14px; background: #26282c; color: #fff; font-weight: 800; text-decoration: none; text-transform: uppercase; font-size: 14px; letter-spacing: 1px; }
+    footer { text-align: center; color: #6f7278; font-size: 13px; padding: 0 20px 30px; }
+    footer a { color: #6f7278; }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a class="logo" href="/rizdvo">MAVERO</a>
+    <div class="check" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1>Дякуємо, замовлення прийнято</h1>
+    <p class="lead">Менеджер зателефонує найближчим часом</p>
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <img id="oImg" src="/assets/rizdvo/r_1.jpg" alt="Різдвяне селище з потягом">
+      <div>
+        <div class="t">Музична композиція</div>
+        <div class="r">Товар: <b id="oModel">Різдвяне селище з потягом · 1 шт</b></div>
+        <div class="r">Сума: <b id="oPrice">1190</b> грн</div>
+      </div>
+    </div>
+
+    <h2>Що далі</h2>
+    <ol>
+      <li><div class="n">1</div><div><b>Дзвінок менеджера</b><span>Підтвердимо замовлення, запишемо місто й відділення Нової Пошти</span></div></li>
+      <li><div class="n">2</div><div><b>Відправка в день підтвердження</b><span>Доставка Новою Поштою 1–3 дні</span></div></li>
+      <li><div class="n">3</div><div><b>Оплата при отриманні</b><span>Оглядаєте посилку й оплачуєте на Новій Пошті</span></div></li>
+    </ol>
+    <a class="back" href="/rizdvo">← На сайт</a>
+  </div>
+  <footer><a href="/privacy">Політика конфіденційності</a></footer>
+</div>
+<script>
+  document.getElementById('oModel').textContent = CUR[0];
+  document.getElementById('oPrice').textContent = CUR[2];
+  document.getElementById('oImg').src = CUR[3];
+</script>
+</body>
+</html>
