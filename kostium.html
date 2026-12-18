@@ -344,7 +344,7 @@ footer a{color:var(--muted);text-decoration:underline}
       <p class="kicker">Залиште заявку</p>
       <p class="kicker-sub">та отримайте консультацію</p>
       <form id="orderForm" novalidate>
-        <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <input type="text" name="hp_x7" id="hp_x7" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="field" id="nameField">
           <input type="text" id="name" placeholder="Введіть Ваше ім'я" autocomplete="name" maxlength="40" aria-label="Ім'я">
           <div class="field-error">Вкажіть, будь ласка, ім'я</div>
@@ -503,7 +503,7 @@ footer a{color:var(--muted);text-decoration:underline}
     var eventId = window.newEventId();
     var color = colorSel.value;
     var size = document.getElementById('size').value;
-    var order = { type: 'order', name: name, phone: '380' + digits, website: document.getElementById('website').value, event_id: eventId,
+    var order = { type: 'order', name: name, phone: '380' + digits, hp: document.getElementById('hp_x7').value, event_id: eventId,
       items: [{ product: 'Флісовий костюм', colour: color, code: CODES[color], size: size, price: PRICE, qty: 1 }] };
     function fail(msg) {
       sending = false; btn.disabled = false; btn.textContent = 'Замовити';

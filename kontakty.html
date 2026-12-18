@@ -46,7 +46,7 @@
     <section>
       <h2>Напишіть нам</h2>
       <form class="form" data-question novalidate>
-        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input class="hp" name="hp_x7" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="field"><span>Ім’я</span><input name="name" autocomplete="name" required></label>
         <label class="field"><span>Телефон, Telegram чи Instagram</span><input name="contact" autocomplete="tel" placeholder="+380 67 123 45 67 або @нікнейм" required></label>
         <label class="field"><span>Ваше питання</span><textarea name="text" required placeholder="Наприклад: яка модель килимка краще для дитини 5 років?"></textarea></label>
@@ -94,7 +94,7 @@
     e.preventDefault();
     const f = form.elements, btn = form.querySelector('button[type=submit]');
     const eventId = MAVERO.newEventId();
-    const data = { type: 'question', event_id: eventId, name: f.name.value.trim(), contact: f.contact.value.trim(), text: f.text.value.trim(), website: f.website.value };
+    const data = { type: 'question', event_id: eventId, name: f.name.value.trim(), contact: f.contact.value.trim(), text: f.text.value.trim(), hp: f.hp_x7.value };
     if (!check()) { err.textContent = 'Перевірте поля, позначені червоним.'; return; }
     err.textContent = ''; btn.disabled = true; btn.textContent = 'Надсилаємо…';
     try {

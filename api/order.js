@@ -177,6 +177,7 @@ async function sendToSheet(row) {
   }
 }
 
+const HP_WARN = '⚠️ <b>ПЕРЕВІРИТИ: можливо бот</b> (заповнене приховане поле; могло бути автозаповнення телефону — подзвонити)\n\n';
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
 
@@ -187,8 +188,9 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'Некоректні дані' });
   }
 
-  // Приховане поле-пастка: людина його не бачить, бот-спамер заповнює
-  if (b.website) return res.status(200).json({ ok: true });
+  // Приховане поле-пастка. НЕ відкидаємо заявку (17.12 автозаповнення телефону губило реальні замовлення),
+  // а позначаємо її в Telegram і таблиці, щоб менеджер перевірив дзвінком.
+  const suspect = String(b.hp || b.website || '').trim() !== '';
 
   let text, phone = '';
   if (b.type === 'question') {
@@ -221,6 +223,7 @@ export default async function handler(req, res) {
     }
     text = orderMessage(b, phone);
   }
+  if (suspect) text = HP_WARN + text;
 
   const tg = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
     method: 'POST',
@@ -245,7 +248,7 @@ export default async function handler(req, res) {
         items.map((x) => x.product).join(' + '), items.map((x) => x.colour || '').join(' + '), items.map((x) => x.size || '').join(' + '),
         items.map((x) => x.code || '').join(' + '), items.reduce((a, x) => a + x.qty, 0),
         items.reduce((a, x) => a + x.price * x.qty, 0), String(b.name || '').trim(), uaPhone(phone),
-        [b.payment ? 'Оплата: ' + String(b.payment).slice(0, 60) : '', String(b.comment || '').trim()].filter(Boolean).join(' · ').slice(0, 500)]),
+        [suspect ? '⚠️ можливо бот — перевірити' : '', b.payment ? 'Оплата: ' + String(b.payment).slice(0, 60) : '', String(b.comment || '').trim()].filter(Boolean).join(' · ').slice(0, 500)]),
     ]);
   } else if (b.type === 'consult') {
     await Promise.all([

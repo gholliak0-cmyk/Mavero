@@ -574,7 +574,7 @@ h1{font-size:var(--h1)} h2{font-size:var(--h2)} h3{font-size:19px;font-weight:60
       </div>
       <label class="field"><span>Ваше ім'я</span><input name="name" autocomplete="name" placeholder="Олена"></label>
       <label class="field"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 67 123 45 67"></label>
-      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input class="hp" name="hp_x7" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="sum">
         <div class="save"><span>Ваша знижка</span><span>−<span data-save>400</span> грн</span></div>
         <div class="total"><span>Разом</span><span><span data-total>999</span> грн</span></div>
@@ -750,7 +750,7 @@ h1{font-size:var(--h1)} h2{font-size:var(--h2)} h3{font-size:19px;font-weight:60
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           type: 'order', event_id: eventId, name: f.name.value.trim(), phone: f.phone.value,
-          items: [{ product: k.name, code: k.code, price: k.price, qty }], total: sum, website: f.website.value,
+          items: [{ product: k.name, code: k.code, price: k.price, qty }], total: sum, hp: f.hp_x7.value,
         }),
       });
       const d = await r.json().catch(() => ({}));
