@@ -9,7 +9,7 @@
   <script>
     /* Purchase один раз на eventId (той самий id надсилає сервер через CAPI) */
     var M = { dc: ['Dancing Challenge 86×86', 'SLW9715', 1360, '/assets/kylymok/a_1.webp'], dp: ['Dance Party Playmat 95×95', 'SLW9937', 1549, '/assets/kylymok/b_1.webp'] };
-    var Q = new URLSearchParams(location.search), CUR = M[Q.get('m')] || M.dp;
+    var Q = new URLSearchParams(location.search), CUR = M[Q.get('m')] || M.dc;
     (function () {
       var PIXEL_ID = '1749957856307492';
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -64,17 +64,17 @@
   </div>
   <div class="wrap">
     <div class="card">
-      <img id="oImg" src="/assets/kylymok/b_1.webp" alt="Танцювальний килимок">
+      <img id="oImg" src="/assets/kylymok/a_1.webp" alt="Танцювальний килимок">
       <div>
         <div class="t">Танцювальний килимок</div>
-        <div class="r">Модель: <b id="oModel">Dance Party Playmat 95×95</b></div>
-        <div class="r">Сума: <b id="oPrice">1549</b> грн</div>
+        <div class="r">Модель: <b id="oModel">Dancing Challenge 86×86</b></div>
+        <div class="r">Сума: <b id="oPrice">1360</b> грн</div>
       </div>
     </div>
 
     <h2>Що далі</h2>
     <ol>
-      <li><div class="n">1</div><div><b>Дзвінок менеджера</b><span>Підтвердимо модель, запишемо місто й відділення Нової Пошти</span></div></li>
+      <li><div class="n">1</div><div><b>Дзвінок менеджера</b><span>Підтвердимо замовлення, запишемо місто й відділення Нової Пошти</span></div></li>
       <li><div class="n">2</div><div><b>Оплата</b><span>Оберете зручний спосіб: передоплата на картку або при отриманні на Новій Пошті</span></div></li>
       <li><div class="n">3</div><div><b>Відправка</b><span>Відправимо посилку і надішлемо номер ТТН</span></div></li>
     </ol>
